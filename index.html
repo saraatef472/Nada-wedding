@@ -30,6 +30,16 @@
     .amiri { font-family: 'Amiri', serif; }
     .gold { color: var(--gold-dark); }
     .divider { width: 60px; height: 1px; background: var(--gold); margin: 18px auto; }
+    .timeline { position: relative; max-width: 520px; margin: 20px auto 0; text-align: start; }
+    .timeline::before { content: ''; position: absolute; top: 8px; bottom: 8px; inset-inline-start: 11px; width: 1.5px; background: linear-gradient(to bottom, var(--gold), var(--border)); }
+    .t-item { position: relative; padding-inline-start: 38px; padding-bottom: 18px; }
+    .t-item:last-child { padding-bottom: 0; }
+    .t-dot { position: absolute; top: 6px; inset-inline-start: 4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2.5px solid var(--gold-dark); box-shadow: 0 0 0 4px var(--bg); }
+    .t-box { background: var(--bg); border: 1px solid var(--border); border-radius: 15px; padding: 12px 16px; }
+    .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .t-title { font-weight: 700; color: var(--gold-dark); font-size: 1.02rem; }
+    .t-time { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--text); white-space: nowrap; }
+    .t-desc { color: var(--muted); font-size: .9rem; margin-top: 2px; }
     .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
     @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
     .photo-box { background: var(--bg); padding: 10px; border-radius: 16px; border: 1px solid var(--border); }
@@ -81,6 +91,62 @@
       <h2 class="couple-names" style="margin:12px 0">N&amp; A</h2>
       <p class="gold" style="font-weight:700" data-i18n="date">يوم الجمعة الموافق 1 يناير 2027</p>
       <p style="color:var(--muted)" data-i18n="time">من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً</p>
+    </section>
+
+    <section class="card">
+      <p class="gold" style="font-size:.9rem;letter-spacing:.08em" data-i18n="timelineTitle">برنامج الحفل</p>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-box">
+            <div class="t-head">
+              <div class="t-title" data-i18n="step1Title">الزفة</div>
+              <div class="t-time" data-i18n="step1Time">6:00 م</div>
+            </div>
+            <div class="t-desc" data-i18n="step1Desc">استقبال العروسين وبداية الفرح</div>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-box">
+            <div class="t-head">
+              <div class="t-title" data-i18n="step2Title">كتب الكتاب</div>
+              <div class="t-time" data-i18n="step2Time">6:45 م</div>
+            </div>
+            <div class="t-desc" data-i18n="step2Desc">عقد القران وسط دعوات الأهل والأحباب</div>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-box">
+            <div class="t-head">
+              <div class="t-title" data-i18n="step3Title">بداية الحفل</div>
+              <div class="t-time" data-i18n="step3Time">7:30 م</div>
+            </div>
+            <div class="t-desc" data-i18n="step3Desc">انطلاق السهرة والفقرات المميزة</div>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-box">
+            <div class="t-head">
+              <div class="t-title" data-i18n="step4Title">رقصة سلو للعروسين</div>
+              <div class="t-time" data-i18n="step4Time">8:45 م</div>
+            </div>
+            <div class="t-desc" data-i18n="step4Desc">أول رقصة معًا في ليلة العمر</div>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-box">
+            <div class="t-head">
+              <div class="t-title" data-i18n="step5Title">نهاية الحفل</div>
+              <div class="t-time" data-i18n="step5Time">10:00 م</div>
+            </div>
+            <div class="t-desc" data-i18n="step5Desc">توديع الأحباب وأجمل الذكريات</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -150,6 +216,22 @@ const t = {
     invite: 'بدعوة سيادتكم لحضور حفل زفاف وعقد قران نجليهما',
     date: 'يوم الجمعة الموافق 1 يناير 2027',
     time: 'من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً',
+    timelineTitle: 'برنامج الحفل',
+    step1Title: 'الزفة',
+    step1Time: '6:00 م',
+    step1Desc: 'استقبال العروسين وبداية الفرح',
+    step2Title: 'كتب الكتاب',
+    step2Time: '6:45 م',
+    step2Desc: 'عقد القران وسط دعوات الأهل والأحباب',
+    step3Title: 'بداية الحفل',
+    step3Time: '7:30 م',
+    step3Desc: 'انطلاق السهرة والفقرات المميزة',
+    step4Title: 'رقصة سلو للعروسين',
+    step4Time: '8:45 م',
+    step4Desc: 'أول رقصة معًا في ليلة العمر',
+    step5Title: 'نهاية الحفل',
+    step5Time: '10:00 م',
+    step5Desc: 'توديع الأحباب وأجمل الذكريات',
     gallery: 'لقطات من حكايتنا',
     cdTitle: 'المتبقي على يومنا المميز',
     days: 'يوم',
@@ -178,6 +260,22 @@ const t = {
     invite: 'Request the pleasure of your company at the wedding of',
     date: 'Friday, January 1, 2027',
     time: 'From 6:00 PM to 10:00 PM',
+    timelineTitle: 'Wedding Timeline',
+    step1Title: 'The Zaffa',
+    step1Time: '6:00 PM',
+    step1Desc: 'Grand entrance and opening of the celebration',
+    step2Title: 'Katb El Kitab',
+    step2Time: '6:45 PM',
+    step2Desc: 'Marriage contract surrounded by loved ones',
+    step3Title: 'Reception Begins',
+    step3Time: '7:30 PM',
+    step3Desc: 'Evening festivities and highlights kick off',
+    step4Title: 'Couple’s Slow Dance',
+    step4Time: '8:45 PM',
+    step4Desc: 'Their first dance together on a night to remember',
+    step5Title: 'Grand Finale',
+    step5Time: '10:00 PM',
+    step5Desc: 'Farewell moments and lasting memories',
     gallery: 'Moments from Our Story',
     cdTitle: 'Counting Down',
     days: 'Days',
