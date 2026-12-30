@@ -1,240 +1,862 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>دعوة زفاف | Nada &amp; Ahmed</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف | Nada &amp; Ahmed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-sand: #F3ECE1;
+      --gold: #C5A880;
+      --gold-dark: #9E7E53;
+      --text-main: #4A4036;
+      --text-muted: #7C6F61;
+      --card-bg: #FFFFFF;
+      --border-soft: #E5D9C8;
+    }
 
-    <!-- Tailwind CSS -->
-<!-- ... existing code ... -->
-                <!-- Working Local Cover Photo with Graceful Fallback -->
-                <img src="cover.jpeg"
-                     alt="Nada & Ahmed wedding cover"
-                     onerror="this.style.display='none'"
-                     class="envelope-photo-bg">
-                <div class="envelope-champagne-veil"></div>
-                <div class="envelope-gold-frame"></div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-                <!-- Inner Letter Card Preview -->
-                <div class="envelope-letter px-4 text-center">
-                    <span class="font-cormorant text-2xl sm:text-3xl tracking-[0.12em] uppercase text-taupe" dir="ltr">Nada &amp; Ahmed</span>
-                    <span class="text-xs text-gold-deep tracking-[0.22em] mt-1 font-tajawal">01 . 01 . 2027</span>
-                </div>
+    html {
+      scroll-behavior: smooth;
+    }
 
-                <!-- Top 3D Envelope Flap -->
-                <div class="envelope-flap img-fallback-bg">
-                    <img src="cover.jpeg"
-                         alt=""
-                         aria-hidden="true"
-                         onerror="this.style.display='none'"
-                         class="envelope-photo-bg"
-                         style="height: 185%; object-position: center top;">
-                    <div class="envelope-champagne-veil"></div>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-                    <div class="relative z-10 text-center space-y-1 mt-1" dir="ltr">
-                        <h1 id="env-names-display" class="font-cormorant text-3xl sm:text-4xl tracking-[0.14em] uppercase text-white font-normal drop-shadow-[0_2px_12px_rgba(74,64,54,0.7)]">
-                            Nada <span class="font-script text-gold text-3xl sm:text-4xl mx-1 lowercase">and</span> Ahmed
-                        </h1>
-                        <p id="env-sub-display" class="text-[11px] sm:text-xs font-tajawal tracking-[0.24em] uppercase text-champagne drop-shadow-[0_1px_6px_rgba(74,64,54,0.65)]">
-                            دعوة زفاف
-                        </p>
-                    </div>
-                </div>
+    body.envelope-open {
+      overflow-y: auto;
+    }
 
-                <!-- Bottom Date Label on Outer Cover -->
-                <div class="absolute bottom-6 left-0 right-0 z-10 text-center pointer-events-none">
-                    <p class="font-cormorant text-sm sm:text-base tracking-[0.26em] text-champagne drop-shadow-[0_1px_6px_rgba(74,64,54,0.78)]" dir="ltr">
-                        01 . 01 . 2027
-                    </p>
-                </div>
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(197, 168, 128, 0.25);
+    }
 
-                <!-- Centered Antique Gold Wax Seal -->
-                <div class="wax-seal" title="اضغط لفتح الدعوة">
-                    <span class="font-cormorant text-sm sm:text-base tracking-widest text-champagne font-semibold drop-shadow-sm" dir="ltr">
-                        N&amp;A
-                    </span>
-                </div>
-            </div>
+    .music-btn,
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover,
+    .lang-btn:hover {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    /* Floating Petals */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 12px;
+      height: 16px;
+      background: rgba(235, 224, 206, 0.75);
+      border-radius: 150% 0 150% 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* Envelope Overlay */
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #FAF7F2 0%, #EDE3D5 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      min-height: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(74, 64, 54, 0.18);
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      background-color: #E8DCCB;
+      background-image: linear-gradient(to bottom, rgba(45, 36, 28, 0.25), rgba(45, 36, 28, 0.55)), url('cover.jpeg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 40px 26px;
+      color: #FFFFFF;
+    }
+
+    .envelope-card::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .env-top {
+      position: relative;
+      z-index: 2;
+    }
+
+    .env-note {
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .env-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .env-sub {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-top: 8px;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid #EBD7B7;
+      background: radial-gradient(circle at 30% 30%, #D9BF93, #A68352 70%, #8A6A3E 100%);
+      color: #FFFDF9;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .open-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 88px 20px 60px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 36px 26px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(74, 64, 54, 0.05);
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .ayah {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      line-height: 2;
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto;
+    }
+
+    .parents-block {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin: 18px 0;
+    }
+
+    .parents-block strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      margin: 4px 0;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 12px 0;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .date-line {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 8px;
+    }
+
+    .time-line {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Gallery */
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .couple-names {
+        font-size: 2.4rem;
+      }
+    }
+
+    .photo-card {
+      background: #FAF7F2;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 22px rgba(74, 64, 54, 0.06);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EAE0D2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .count-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .count-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold-dark);
+      color: #fff;
+      border: 1px solid var(--gold-dark);
+    }
+
+    .btn-primary:hover {
+      background: #876942;
+      border-color: #876942;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-sand);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(45, 36, 28, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 1rem;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 10px 30px;
+      color: var(--text-muted);
+    }
+
+    .footer-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="music-btn" id="musicToggle" type="button">
+      <span id="musicIcon">♪</span>
+      <span data-i18n="music-label">موسيقى بيانو هادئة</span>
+    </button>
+    <button class="lang-btn" id="langToggle" type="button">EN | عربي</button>
+  </div>
+
+  <!-- Floating Petals -->
+  <div class="petals-container" id="petalsContainer"></div>
+
+  <!-- Outer Envelope Screen -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-card">
+      <div class="env-top">
+        <p class="env-note" data-i18n="env-top-note">يسعدنا دعوتكم لحضور حفل زفاف</p>
+        <h1 class="env-names">Nada &amp; Ahmed</h1>
+        <p class="env-sub" data-i18n="env-sub">دعوة زفاف</p>
+      </div>
+
+      <div>
+        <button class="wax-seal-btn" id="openSealBtn" type="button" aria-label="Open Invitation">N&amp;A</button>
+        <div class="open-hint" id="openHintBtn" data-i18n="open-btn">اضغط لفتح الدعوة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Hero & Verse -->
+    <section class="card-section">
+      <div class="bismillah" data-i18n="bismillah">بسم الله الرحمن الرحيم</div>
+      <p class="ayah">«وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا»</p>
+
+      <div class="divider"></div>
+
+      <p data-i18n="honored">يتشرف</p>
+      <div class="parents-block">
+        <strong data-i18n="father-groom">الحاج / رضا رمزي عيسى</strong>
+        <span>و</span>
+        <strong data-i18n="father-bride">الحاج / مجدي إبراهيم حسن</strong>
+      </div>
+      <p data-i18n="invite-text">بدعوة سيادتكم لحضور حفل زفاف وعقد قران نجليهما</p>
+
+      <h2 class="couple-names">Nada &amp; Ahmed</h2>
+
+      <div class="date-line" data-i18n="date-line">يوم الجمعة الموافق 1 يناير 2027</div>
+      <div class="time-line" data-i18n="time-line">من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً</div>
+    </section>
+
+    <!-- Couple Photos Gallery -->
+    <section class="card-section">
+      <p class="eyebrow" data-i18n="gallery-eyebrow">لقطات من حكايتنا</p>
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="photo1.jpeg" alt="قرينا الفاتحة - Nada & Ahmed" loading="lazy" />
+          </div>
+          <p class="photo-caption">قرينا الفاتحة • Our Beginning</p>
         </div>
-<!-- ... existing code ... -->
-                <!-- Couple Names (Always English: Nada & Ahmed) -->
-                <div class="py-4 sm:py-6" dir="ltr">
-                    <div id="hero-names-ar" class="flex flex-col items-center justify-center">
-                        <span class="font-cormorant text-5xl sm:text-7xl text-taupe tracking-[0.14em] uppercase font-normal">NADA</span>
-                        <span class="font-script text-5xl sm:text-6xl text-gold-deep my-1">and</span>
-                        <span class="font-cormorant text-5xl sm:text-7xl text-taupe tracking-[0.14em] uppercase font-normal">AHMED</span>
-                    </div>
-                    <div id="hero-names-en" class="hidden flex-col items-center justify-center" dir="ltr">
-                        <span class="font-cormorant text-5xl sm:text-7xl text-taupe tracking-[0.14em] uppercase font-normal">NADA</span>
-                        <span class="font-script text-5xl sm:text-6xl text-gold-deep my-1">and</span>
-                        <span class="font-cormorant text-5xl sm:text-7xl text-taupe tracking-[0.14em] uppercase font-normal">AHMED</span>
-                    </div>
-                </div>
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="photo2.jpeg" alt="شبكتي بدبلته - Nada & Ahmed" loading="lazy" />
+          </div>
+          <p class="photo-caption">شبكتي بدبلته • Forever Together</p>
+        </div>
+      </div>
+    </section>
 
-                <!-- Date & Time -->
-<!-- ... existing code ... -->
-        <!-- 2. FEATURED EDITORIAL PHOTO GALLERY (photo1.jpg & photo2.jpg) -->
-        <section class="reveal max-w-4xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
-            <div class="text-center mb-10 sm:mb-12 space-y-2">
-                <p class="text-[11px] sm:text-xs tracking-[0.25em] text-gold-deep uppercase font-tajawal" data-i18n="gallery-eyebrow">
-                    لقطات من حكايتنا
-                </p>
-                <div class="gold-divider max-w-[120px] mx-auto"></div>
-            </div>
+    <!-- Countdown -->
+    <section class="card-section">
+      <p class="eyebrow" data-i18n="countdown-title">المتبقي على يومنا المميز</p>
+      <div class="countdown-grid">
+        <div class="count-box">
+          <div class="count-num" id="cdDays">00</div>
+          <div class="count-label" data-i18n="cd-days">يوم</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cdHours">00</div>
+          <div class="count-label" data-i18n="cd-hours">ساعة</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cdMinutes">00</div>
+          <div class="count-label" data-i18n="cd-minutes">دقيقة</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cdSeconds">00</div>
+          <div class="count-label" data-i18n="cd-seconds">ثانية</div>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-start">
-                <!-- Photo 1: photo1.jpeg (قرينا الفاتحة • Our Beginning) -->
-                <figure class="group">
-                    <div class="bg-white/92 p-3 sm:p-4 border border-gold/45 shadow-[0_18px_45px_-20px_rgba(74,64,54,0.18)] rounded-sm">
-                        <div class="relative overflow-hidden aspect-[4/5] img-fallback-bg flex items-center justify-center">
-                            <img src="photo1.jpeg"
-                                 alt="قرينا الفاتحة • Our Beginning"
-                                 onerror="this.src='https://placehold.co/800x1000/F3ECE1/A6885E?text=photo1.jpg'"
-                                 class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105">
-                        </div>
-                    </div>
-                    <figcaption class="text-center mt-4 space-y-0.5">
-                        <p class="font-amiri text-lg sm:text-xl text-taupe">قرينا الفاتحة • <span class="font-cormorant italic text-base sm:text-lg text-gold-deep">Our Beginning</span></p>
-                        <p class="text-[11px] text-gold-deep tracking-[0.18em] uppercase font-cormorant" dir="ltr">01 . 01 . 2027</p>
-                    </figcaption>
-                </figure>
+    <!-- Location & RSVP -->
+    <section class="card-section">
+      <p class="eyebrow" data-i18n="location-eyebrow">المكان</p>
+      <h3 style="font-size: 1.4rem; color: var(--gold-dark); margin-bottom: 6px;" data-i18n="venue-name">فيلا نعمة - المريوطية</h3>
+      <p style="color: var(--text-muted);" data-i18n="venue-desc">بعد معهد المدينة وأمام مدرسة آل عمران</p>
 
-                <!-- Photo 2: photo2.jpeg (شبكتي بدبلته • Forever Together) -->
-                <figure class="group sm:mt-12">
-                    <div class="bg-white/92 p-3 sm:p-4 border border-gold/45 shadow-[0_18px_45px_-20px_rgba(74,64,54,0.18)] rounded-sm">
-                        <div class="relative overflow-hidden aspect-[4/5] img-fallback-bg flex items-center justify-center">
-                            <img src="photo2.jpeg"
-                                 alt="شبكتي بدبلته • Forever Together"
-                                 onerror="this.src='https://placehold.co/800x1000/F3ECE1/A6885E?text=photo2.jpg'"
-                                 class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105">
-                        </div>
-                    </div>
-                    <figcaption class="text-center mt-4 space-y-0.5">
-                        <p class="font-amiri text-lg sm:text-xl text-taupe">شبكتي بدبلته • <span class="font-cormorant italic text-base sm:text-lg text-gold-deep">Forever Together</span></p>
-                        <p class="text-[11px] text-gold-deep tracking-[0.18em] uppercase font-cormorant" dir="ltr">N &amp; A</p>
-                    </figcaption>
-                </figure>
-            </div>
-        </section>
+      <div class="actions-row">
+        <a class="btn-primary" href="https://maps.app.goo.gl/hknvE26wypY2RNgt8?g_st=iw" target="_blank" rel="noopener noreferrer" data-i18n="map-btn">فتح اللوكيشن على الخريطة</a>
+        <button class="btn-outline" id="calendarBtn" type="button" data-i18n="cal-btn">إضافة للتقويم</button>
+        <button class="btn-outline" id="rsvpOpenBtn" type="button" data-i18n="rsvp-btn">تأكيد الحضور</button>
+      </div>
+    </section>
 
-        <!-- 3. CANDLELIT LUXURY RECEPTION BANNER + LIVE COUNTDOWN -->
-<!-- ... existing code ... -->
-                <p class="font-script text-3xl text-gold-deep" data-i18n="with-love">بكل حب</p>
-                <p class="font-cormorant text-xl sm:text-2xl text-taupe tracking-[0.14em] uppercase" dir="ltr">Nada &amp; Ahmed</p>
-            </footer>
-        </section>
-    </main>
-<!-- ... existing code ... -->
-        const i18n = {
-            ar: {
-                'music-label': 'موسيقى بيانو هادئة',
-                'env-top-note': 'يسعدنا دعوتكم لحضور حفل زفاف',
-                'env-inner-names': 'Nada & Ahmed',
-                'env-sub': 'دعوة زفاف',
-                'open-btn': 'اضغط لفتح الدعوة',
-                'bismillah': 'بسم الله الرحمن الرحيم',
-                'honored': 'يتشرف',
-                'father-groom': 'الحاج / رضا رمزي عيسى',
-                'father-bride': 'الحاج / مجدي إبراهيم حسن',
-                'invite-text': 'بدعوة سيادتكم لحضور حفل زفاف وعقد قران نجليهما',
-                'date-line': 'يوم الجمعة الموافق 1 يناير 2027',
-                'time-line': 'من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً',
-                'gallery-eyebrow': 'لقطات من حكايتنا',
-                'countdown-title': 'المتبقي على يومنا المميز',
-<!-- ... existing code ... -->
-                'with-love': 'بكل حب',
-                'footer-names': 'Nada & Ahmed',
-                'rsvp-modal-title': 'تأكيد الحضور',
-                'rsvp-modal-desc': 'اكتب اسمك لإرسال تأكيد حضورك عبر واتساب بكل سرور',
-                'rsvp-send': 'إرسال التأكيد عبر واتساب'
-            },
-            en: {
-                'music-label': 'Soft Piano',
-                'env-top-note': 'TOGETHER WITH THEIR FAMILIES',
-                'env-inner-names': 'Nada & Ahmed',
-                'env-sub': 'WEDDING INVITATION',
-                'open-btn': 'OPEN OUR INVITATION',
-                'bismillah': 'In the Name of Allah, the Most Gracious, the Most Merciful',
-                'honored': 'Honored to invite you',
-                'father-groom': 'Mr. Reda Ramzy Eissa',
-                'father-bride': 'Mr. Magdy Ibrahim Hassan',
-                'invite-text': 'Request the pleasure of your company at the wedding celebration of',
-                'date-line': 'Friday, January 1st, 2027',
-                'time-line': 'From 6:00 PM until 10:00 PM',
-                'gallery-eyebrow': 'MOMENTS OF OUR STORY',
-                'countdown-title': 'COUNTING DOWN TO OUR DAY',
-<!-- ... existing code ... -->
-                'with-love': 'With Love',
-                'footer-names': 'Nada & Ahmed',
-                'rsvp-modal-title': 'Kindly RSVP',
-                'rsvp-modal-desc': 'Enter your name to confirm your attendance via WhatsApp',
-                'rsvp-send': 'Confirm on WhatsApp'
-            }
-        };
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-monogram">N &amp; A</div>
+      <p data-i18n="with-love">بكل حب</p>
+      <div class="footer-names">Nada &amp; Ahmed</div>
+      <p style="margin-top: 8px; font-size: 0.9rem;" data-i18n="footer-dua">دامت الأفراح في دياركم عامرة</p>
+    </footer>
 
-        let currentLang = 'ar';
-        const btnAr = document.getElementById('lang-ar');
-        const btnEn = document.getElementById('lang-en');
+  </main>
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.body.setAttribute('data-lang', lang);
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop" id="rsvpModal">
+    <div class="modal-box">
+      <h3 style="color: var(--gold-dark); margin-bottom: 8px;" data-i18n="rsvp-modal-title">تأكيد الحضور</h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted);" data-i18n="rsvp-modal-desc">اكتب اسمك لإرسال تأكيد حضورك عبر واتساب بكل سرور</p>
+      <input type="text" class="modal-input" id="guestNameInput" placeholder="الاسم / Your Name" />
+      <div class="actions-row" style="margin-top: 8px;">
+        <button class="btn-primary" id="sendWhatsappBtn" type="button" data-i18n="send-wa">إرسال التأكيد عبر واتساب</button>
+        <button class="btn-outline" id="closeModalBtn" type="button" data-i18n="close-btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
 
-            if (lang === 'ar') {
-                btnAr.classList.add('bg-ivory', 'text-taupe', 'font-semibold');
-                btnEn.classList.remove('bg-ivory', 'text-taupe', 'font-semibold');
-                document.getElementById('hero-names-ar').classList.remove('hidden');
-                document.getElementById('hero-names-ar').classList.add('flex');
-                document.getElementById('hero-names-en').classList.add('hidden');
-                document.getElementById('hero-names-en').classList.remove('flex');
-                document.getElementById('env-names-display').innerHTML = 'Nada <span class="font-script text-gold text-3xl sm:text-4xl mx-1 lowercase">and</span> Ahmed';
-                document.getElementById('countdown-grid').classList.add('divide-x-reverse');
-                document.getElementById('timeline-grid').classList.add('sm:divide-x-reverse');
-                document.getElementById('guest-name').placeholder = 'الاسم الكريم';
-            } else {
-                btnEn.classList.add('bg-ivory', 'text-taupe', 'font-semibold');
-                btnAr.classList.remove('bg-ivory', 'text-taupe', 'font-semibold');
-                document.getElementById('hero-names-en').classList.remove('hidden');
-                document.getElementById('hero-names-en').classList.add('flex');
-                document.getElementById('hero-names-ar').classList.add('hidden');
-                document.getElementById('hero-names-ar').classList.remove('flex');
-                document.getElementById('env-names-display').innerHTML = 'Nada <span class="font-script text-gold text-3xl sm:text-4xl mx-1 lowercase">and</span> Ahmed';
-                document.getElementById('countdown-grid').classList.remove('divide-x-reverse');
-                document.getElementById('timeline-grid').classList.remove('sm:divide-x-reverse');
-                document.getElementById('guest-name').placeholder = 'Your Full Name';
-            }
+  <script>
+    const i18n = {
+      ar: {
+        'music-label': 'موسيقى بيانو هادئة',
+        'env-top-note': 'يسعدنا دعوتكم لحضور حفل زفاف',
+        'env-sub': 'دعوة زفاف',
+        'open-btn': 'اضغط لفتح الدعوة',
+        'bismillah': 'بسم الله الرحمن الرحيم',
+        'honored': 'يتشرف',
+        'father-groom': 'الحاج / رضا رمزي عيسى',
+        'father-bride': 'الحاج / مجدي إبراهيم حسن',
+        'invite-text': 'بدعوة سيادتكم لحضور حفل زفاف وعقد قران نجليهما',
+        'date-line': 'يوم الجمعة الموافق 1 يناير 2027',
+        'time-line': 'من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً',
+        'gallery-eyebrow': 'لقطات من حكايتنا',
+        'countdown-title': 'المتبقي على يومنا المميز',
+        'cd-days': 'يوم',
+        'cd-hours': 'ساعة',
+        'cd-minutes': 'دقيقة',
+        'cd-seconds': 'ثانية',
+        'location-eyebrow': 'المكان',
+        'venue-name': 'فيلا نعمة - المريوطية',
+        'venue-desc': 'بعد معهد المدينة وأمام مدرسة آل عمران',
+        'map-btn': 'فتح اللوكيشن على الخريطة',
+        'cal-btn': 'إضافة للتقويم',
+        'rsvp-btn': 'تأكيد الحضور',
+        'with-love': 'بكل حب',
+        'footer-dua': 'دامت الأفراح في دياركم عامرة',
+        'rsvp-modal-title': 'تأكيد الحضور',
+        'rsvp-modal-desc': 'اكتب اسمك لإرسال تأكيد حضورك عبر واتساب بكل سرور',
+        'send-wa': 'إرسال التأكيد عبر واتساب',
+        'close-btn': 'إغلاق'
+      },
+      en: {
+        'music-label': 'Soft Piano',
+        'env-top-note': 'Together with their families',
+        'env-sub': 'Wedding Invitation',
+        'open-btn': 'Tap to Open Invitation',
+        'bismillah': 'In the name of Allah, the Most Gracious',
+        'honored': 'With joy and gratitude',
+        'father-groom': 'Mr. Reda Ramzy Eissa',
+        'father-bride': 'Mr. Magdy Ibrahim Hassan',
+        'invite-text': 'Request the pleasure of your company at the wedding celebration of',
+        'date-line': 'Friday, January 1, 2027',
+        'time-line': 'From 6:00 PM to 10:00 PM',
+        'gallery-eyebrow': 'Moments from Our Story',
+        'countdown-title': 'Counting Down to Our Big Day',
+        'cd-days': 'Days',
+        'cd-hours': 'Hours',
+        'cd-minutes': 'Minutes',
+        'cd-seconds': 'Seconds',
+        'location-eyebrow': 'Location',
+        'venue-name': 'Villa Neama - El Mariouteya',
+        'venue-desc': 'After El Madina Institute, in front of Al Imran School',
+        'map-btn': 'Open in Google Maps',
+        'cal-btn': 'Add to Calendar',
+        'rsvp-btn': 'RSVP',
+        'with-love': 'With Love',
+        'footer-dua': 'May joy always fill your homes',
+        'rsvp-modal-title': 'Kindly RSVP',
+        'rsvp-modal-desc': 'Enter your name to confirm your attendance via WhatsApp',
+        'send-wa': 'Confirm on WhatsApp',
+        'close-btn': 'Close'
+      }
+    };
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-<!-- ... existing code ... -->
-        document.getElementById('calendar-btn').addEventListener('click', () => {
-            const ics = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//Nada & Ahmed Wedding//AR',
-                'BEGIN:VEVENT',
-                'SUMMARY:حفل زفاف Nada & Ahmed | Wedding',
-                'DTSTART:20270101T160000Z',
-                'DTEND:20270101T200000Z',
-                'LOCATION:فيلا نعمة - المريوطية (بعد معهد المدينة وأمام مدرسة آل عمران)',
-                'DESCRIPTION:يسعدنا حضوركم حفل زفاف وعقد قران Nada & Ahmed. رابط الموقع: https://maps.app.goo.gl/hknvE26wypY2RNgt8?g_st=iw',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
+    let currentLang = 'ar';
 
-            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Nada-and-Ahmed-Wedding.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        });
-<!-- ... existing code ... -->
-            const msg = currentLang === 'ar'
-                ? `السلام عليكم، يسعدني تأكيد حضوري لحفل زفاف Nada & Ahmed يوم الجمعة 1/1/2027. الاسم: ${name}`
-                : `Hello! I am delighted to confirm my attendance for Nada & Ahmed's wedding on Friday, Jan 1, 2027. Name: ${name}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-<!-- ... existing code ... -->
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Floating Petals
+    const petalsContainer = document.getElementById('petalsContainer');
+    for (let i = 0; i < 16; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (8 + Math.random() * 8) + 's';
+      petal.style.animationDelay = (Math.random() * 6) + 's';
+      petal.style.opacity = (0.4 + Math.random() * 0.4).toFixed(2);
+      petalsContainer.appendChild(petal);
+    }
+
+    // Soft Synthesized Piano Music (Web Audio API)
+    let audioCtx = null;
+    let pianoTimer = null;
+    let isPlaying = false;
+    const notes = [261.63, 329.63, 392.00, 493.88, 349.23, 440.00, 523.25, 392.00];
+    let noteIndex = 0;
+
+    function playNote() {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[noteIndex % notes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.3);
+      noteIndex++;
+    }
+
+    function toggleMusic(forcePlay) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const nextState = typeof forcePlay === 'boolean' ? forcePlay : !isPlaying;
+      isPlaying = nextState;
+      document.getElementById('musicIcon').textContent = isPlaying ? '❚❚' : '♪';
+
+      if (isPlaying) {
+        clearInterval(pianoTimer);
+        playNote();
+        pianoTimer = setInterval(playNote, 1300);
+      } else {
+        clearInterval(pianoTimer);
+      }
+    }
+
+    document.getElementById('musicToggle').addEventListener('click', () => toggleMusic());
+
+    // Open Envelope
+    function openInvitation() {
+      document.getElementById('envelopeScreen').classList.add('hidden');
+      document.getElementById('mainContent').classList.add('visible');
+      document.body.classList.add('envelope-open');
+      toggleMusic(true);
+    }
+
+    document.getElementById('openSealBtn').addEventListener('click', openInvitation);
+    document.getElementById('openHintBtn').addEventListener('click', openInvitation);
+
+    // Countdown Timer
+    const weddingDate = new Date('2027-01-01T18:00:00+02:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, weddingDate - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Add to Calendar (.ics download)
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270101T160000Z',
+        'DTEND:20270101T200000Z',
+        'SUMMARY:Nada & Ahmed Wedding',
+        'LOCATION:Villa Neama - El Mariouteya',
+        'DESCRIPTION:Wedding celebration of Nada & Ahmed',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nada-ahmed-wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // RSVP Modal
+    const rsvpModal = document.getElementById('rsvpModal');
+    document.getElementById('rsvpOpenBtn').addEventListener('click', () => {
+      rsvpModal.classList.add('open');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      rsvpModal.classList.remove('open');
+    });
+    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+      const name = document.getElementById('guestNameInput').value.trim();
+      const msg = currentLang === 'ar'
+        ? `أهلاً، أؤكد حضوري بكل سرور لحفل زفاف Nada & Ahmed. الاسم: ${name || 'ضيف كريم'}`
+        : `Hello! I am delighted to confirm my attendance for Nada & Ahmed's wedding. Name: ${name || 'Guest'}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
