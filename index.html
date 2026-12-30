@@ -136,66 +136,83 @@
     </div>
   </div>
 
-  <script>
-    const t = {
-      ar: { music:'موسيقى بيانو هادئة', envNote:'يسعدنا دعوتكم لحضور حفل زفاف', envSub:'دعوة زفاف', open:'اضغط لفتح الدعوة', bismillah:'بسم الله الرحمن الرحيم', honored:'يتشرف', father1:'الحاج / رضا رمزي عيسى', father2:'الحاج / مجدي إبراهيم حسن', invite:'بدعوة سيادتكم لحضور حفل زفاف وعقد قران نجليهما', date:'يوم الجمعة الموافق 1 يناير 2027', time:'من الساعة 6:00 مساءً حتى الساعة 10:00 مساءً', gallery:'لقطات من حكايتنا', cdTitle:'المتبقي على يومنا المميز', days:'يوم', hours:'ساعة', mins:'دقيقة', secs:'ثانية', loc:'المكان', venue:'فيلا نعمة - المريوطية', venueDesc:'بعد معهد المدينة وأمام مدرسة آل عمران', map:'فتح اللوكيشن على الخريطة', cal:'إضافة للتقويم', rsvp:'تأكيد الحضور', love:'بكل حب', sendWa:'إرسال عبر واتساب', close:'إغلاق' },
-      en: { music:'Soft Piano', envNote:'Together with their families', envSub:'Wedding Invitation', open:'Tap to Open Invitation', bismillah:'In the name of Allah', honored:'With joy and gratitude', father1:'Mr. Reda Ramzy Eissa', father2:'Mr. Magdy Ibrahim Hassan', invite:'Request the pleasure of your company at the wedding of', date:'Friday, January 1, 2027', time:'From 6:00 PM to 10:00 PM', gallery:'Moments from Our Story', cdTitle:'Counting Down', days:'Days', hours:'Hours', mins:'Minutes', secs:'Seconds', loc:'Location', venue:'Villa Neama - El Mariouteya', venueDesc:'After El Madina Institute, in front of Al Imran School', map:'Open in Google Maps', cal:'Add to Calendar', rsvp:'RSVP', love:'With Love', sendWa:'Confirm on WhatsApp', close:'Close' }
-    };
-    let lang = 'ar';
-    document.getElementById('langBtn').onclick = () => {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[lang][el.dataset.i18n]);
-    };
+let ctx, timer, playing = false, step = 0;
 
-    let ctx, timer, playing = false, i = 0;
-    const notes = [261.63, 329.63, 392, 493.88, 349.23, 440, 523.25, 392];
-    const playNote = () => {
-      if (!playing) return;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = notes[i++ % notes.length];
-      g.gain.setValueAtTime(0.001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime + 2.1);
-    };
-    const toggleMusic = (force) => {
-      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
-      playing = typeof force === 'boolean' ? force : !playing;
-      clearInterval(timer);
-      if (playing) { playNote(); timer = setInterval(playNote, 1300); }
-    };
-    document.getElementById('musicBtn').onclick = () => toggleMusic();
-    const openEnv = () => { document.getElementById('envelope').classList.add('hidden'); toggleMusic(true); };
-    document.getElementById('openBtn').onclick = openEnv;
-    document.getElementById('openHint').onclick = openEnv;
+// إيقاع ثلاثي هادئ (Waltz) بطابع زفاف رومانسي مع هارموني خفيف
+const melody = [
+  523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+  587.33, 783.99, 987.77, 783.99, 523.25, 659.25, 783.99, 659.25,
+  440.00, 523.25, 659.25, 523.25, 349.23, 440.00, 587.33, 440.00,
+  392.00, 493.88, 587.33, 493.88, 392.00, 493.88, 783.99, 659.25
+];
 
-    const target = new Date('2027-01-01T18:00:00+02:00').getTime();
-    setInterval(() => {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('d').textContent = String(Math.floor(diff/864e5)).padStart(2,'0');
-      document.getElementById('h').textContent = String(Math.floor(diff/36e5%24)).padStart(2,'0');
-      document.getElementById('m').textContent = String(Math.floor(diff/6e4%60)).padStart(2,'0');
-      document.getElementById('s').textContent = String(Math.floor(diff/1e3%60)).padStart(2,'0');
-    }, 1000);
+const bass = [
+  130.81, 146.83, 196.00, 130.81,
+  110.00, 87.31,  98.00,  98.00
+];
 
-    document.getElementById('calBtn').onclick = () => {
-      const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20270101T160000Z\r\nDTEND:20270101T200000Z\r\nSUMMARY:Nada & Ahmed Wedding\r\nLOCATION:Villa Neama - El Mariouteya\r\nEND:VEVENT\r\nEND:VCALENDAR';
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
-      a.download = 'nada-ahmed-wedding.ics'; a.click();
-    };
+function playTone(freq, duration, peakGain, type = 'triangle') {
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const sub = ctx.createOscillator();
+  const gain = ctx.createGain();
 
-    const modal = document.getElementById('modal');
-    document.getElementById('rsvpBtn').onclick = () => modal.classList.add('open');
-    document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
-    document.getElementById('sendWa').onclick = () => {
-      const name = document.getElementById('guestName').value.trim() || 'ضيف كريم';
-      window.open('https://wa.me/?text=' + encodeURIComponent(`أهلاً، أؤكد حضوري لحفل زفاف Nada & Ahmed. الاسم: ${name}`), '_blank');
-    };
-  </script>
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+
+  // لمسة سوفت بيانو خفيفة جدًا
+  sub.type = 'sine';
+  sub.frequency.setValueAtTime(freq * 2, now);
+
+  const subGain = ctx.createGain();
+  subGain.gain.setValueAtTime(peakGain * 0.18, now);
+  subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.06);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  osc.connect(gain);
+  sub.connect(subGain);
+  subGain.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  sub.start(now);
+  osc.stop(now + duration + 0.05);
+  sub.stop(now + duration + 0.05);
+}
+
+function playStep() {
+  if (!playing || !ctx) return;
+  const noteFreq = melody[step % melody.length];
+  playTone(noteFreq, 1.55, 0.032, 'triangle');
+
+  if (step % 4 === 0) {
+    const bassFreq = bass[(step / 4) % bass.length];
+    playTone(bassFreq, 2.4, 0.022, 'sine');
+  }
+  step++;
+}
+
+function toggleMusic(force) {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  playing = typeof force === 'boolean' ? force : !playing;
+  clearInterval(timer);
+  document.getElementById('musicBtn').firstChild.textContent = playing ? '❚❚ ' : '♪ ';
+  if (playing) {
+    playStep();
+    timer = setInterval(playStep, 520);
+  }
+}
+
+document.getElementById('musicBtn').onclick = () => toggleMusic();
+const openEnv = () => {
+  document.getElementById('envelope').classList.add('hidden');
+  toggleMusic(true);
+};
+document.getElementById('openBtn').onclick = openEnv;
+document.getElementById('openHint').onclick = openEnv;
 </body>
 </html>
