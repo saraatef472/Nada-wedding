@@ -418,7 +418,7 @@ setInterval(updateCountdown, 1000);
 const calBtn = document.getElementById('calBtn');
 if (calBtn) {
   calBtn.onclick = () => {
-    const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20270101T160000Z\r\nDTEND:20270101T200000Z\r\nSUMMARY:Nada & Ahmed Wedding\r\nLOCATION:Villa Neama - El Mariouteya\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20270101T160000Z\r\nDTEND:20270101T200000Z\r\nSUMMARY:N & A Wedding\r\nLOCATION:Villa Neama - El Mariouteya\r\nEND:VEVENT\r\nEND:VCALENDAR';
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     const a = document.createElement('a');
     a.href = url;
